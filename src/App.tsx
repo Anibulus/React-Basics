@@ -4,11 +4,32 @@ import { TwitterFollowCard } from './TwitterFollowCard';
 
 export function App()
 {
-    const anibulus = { isFollowing: false, userName: "anibulus", name:"Luis Preza" }
+    const userList = [
+        {
+            userName: "midudev",
+            name: "Midudev",
+            isFollowing: true
+        },
+        {
+            userName: "anibulus",
+            name: "Luis Preza",
+            isFollowing: false
+        },
+        {
+            userName: "cr7",
+            name: "Eduardo",
+            isFollowing: true
+        }
+    ];
     return (
-        <>
-        <TwitterFollowCard {...anibulus}/>
-        <TwitterFollowCard userName="midudev" name="Luis Preza" isFollowing={true}/>
-        </>
+        <section className='App'>
+        {
+            userList.map(function (item) { 
+                return (
+                <TwitterFollowCard key={item.userName} userName={item.userName} name={item.name} initialIsFollowing={item.isFollowing}/>
+                );
+            })
+        }
+        </section>
     )
 }
